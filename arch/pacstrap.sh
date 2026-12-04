@@ -157,6 +157,7 @@ biggui=(
   steam
   signal-desktop
   discord
+  darktable
 )
 install_tools "biggui" "${biggui[@]}"
 
