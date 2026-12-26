@@ -159,3 +159,17 @@ sudo pmset -a powernap 0
 
 # Disable wake by network
 sudo pmset -a womp 0
+
+###############################################################################
+# Disable Live Events in dock (mac 27 feature)                                #
+###############################################################################
+# https://9to5mac.com/2026/12/01/how-to-hide-the-new-macos-27-3-menu-bar-indicator/
+defaults write com.apple.liveactivitiesd AppAuthorizationRecords -dict-add com.apple.accessibility.AXVisualSupportAgent -int 0
+defaults -currentHost write com.apple.accessibility.AXVisualSupportAgent "NSStatusItem VisibleCC Item-0" -bool false
+
+###############################################################################
+# Gatekeeper for faster tests                                                 #
+###############################################################################
+# https://nexte.st/docs/installation/macos/#gatekeeper
+# https://nnethercote.github.io/2025/09/04/faster-rust-builds-on-mac.html
+sudo spctl developer-mode enable-terminal
